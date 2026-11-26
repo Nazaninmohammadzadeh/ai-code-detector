@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+webapp/staticfiles/
+db.sqlite3
+.ipynb_checkpoints/
+.DS_Store

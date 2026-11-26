@@ -1,0 +1,255 @@
+{
+  "dataset": {
+    "n": 10000,
+    "n_train": 8000,
+    "n_test": 2000,
+    "by_label": {
+      "Human": 5000,
+      "AI": 5000
+    },
+    "by_source": {
+      "CodeNet": 5000,
+      "ChatGPT-4": 3508,
+      "ChatGPT-3.5": 1492
+    },
+    "by_language": {
+      "Java": 2945,
+      "Python": 2678,
+      "C++": 2640,
+      "C": 1737
+    }
+  },
+  "paper_reference": {
+    "tfidf_xgboost": {
+      "cv_accuracy": 0.9914,
+      "test_accuracy": 0.9945
+    },
+    "tfidf_logreg": {
+      "cv_accuracy": 0.983,
+      "test_accuracy": 0.985
+    }
+  },
+  "models": {
+    "majority_class": {
+      "cv": null,
+      "test": {
+        "accuracy": 0.5,
+        "precision_ai": 0.0,
+        "recall_ai": 0.0,
+        "f1_ai": 0.0,
+        "roc_auc": 0.5,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 1000,
+          "fp": 0,
+          "fn": 1000,
+          "tp": 0
+        },
+        "n": 2000
+      }
+    },
+    "tfidf_logreg": {
+      "cv": {
+        "accuracy": {
+          "mean": 0.9833,
+          "std": 0.0007
+        },
+        "f1": {
+          "mean": 0.9833,
+          "std": 0.0007
+        },
+        "roc_auc": {
+          "mean": 0.9984,
+          "std": 0.0006
+        }
+      },
+      "test": {
+        "accuracy": 0.985,
+        "precision_ai": 0.9831,
+        "recall_ai": 0.987,
+        "f1_ai": 0.985,
+        "roc_auc": 0.9991,
+        "false_positive_rate": 0.017,
+        "confusion_matrix": {
+          "tn": 983,
+          "fp": 17,
+          "fn": 13,
+          "tp": 987
+        },
+        "n": 2000
+      }
+    },
+    "tfidf_xgboost": {
+      "cv": {
+        "accuracy": {
+          "mean": 0.9926,
+          "std": 0.0016
+        },
+        "f1": {
+          "mean": 0.9926,
+          "std": 0.0016
+        },
+        "roc_auc": {
+          "mean": 0.9989,
+          "std": 0.0008
+        }
+      },
+      "test": {
+        "accuracy": 0.993,
+        "precision_ai": 0.995,
+        "recall_ai": 0.991,
+        "f1_ai": 0.993,
+        "roc_auc": 0.9991,
+        "false_positive_rate": 0.005,
+        "confusion_matrix": {
+          "tn": 995,
+          "fp": 5,
+          "fn": 9,
+          "tp": 991
+        },
+        "n": 2000
+      }
+    }
+  },
+  "by_language": {
+    "C": {
+      "accuracy": 0.9831,
+      "n": 355
+    },
+    "C++": {
+      "accuracy": 0.9981,
+      "n": 521
+    },
+    "Java": {
+      "accuracy": 0.9965,
+      "n": 579
+    },
+    "Python": {
+      "accuracy": 0.9908,
+      "n": 545
+    }
+  },
+  "by_source": {
+    "ChatGPT-3.5": {
+      "share_correct": 0.9871,
+      "n": 309
+    },
+    "ChatGPT-4": {
+      "share_correct": 0.9928,
+      "n": 691
+    },
+    "CodeNet": {
+      "share_correct": 0.995,
+      "n": 1000
+    }
+  },
+  "errors": [
+    {
+      "language": "Java",
+      "source": "ChatGPT-4",
+      "true": "AI",
+      "prob_ai": 0.419,
+      "code_head": "import Java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    \n    // Read two integers from standard input\n    int a = scanner.nextInt();\n    int b = scanner.nex"
+    },
+    {
+      "language": "C",
+      "source": "ChatGPT-3.5",
+      "true": "AI",
+      "prob_ai": 0.158,
+      "code_head": "#include <stdio.h>\n\nint main() {\n  int calories_burned;\n  printf(\"Enter calories burned during exercise: \");\n  scanf(\"%d\", &calories_burned);\n  printf(\"Calories burned: %d kcal\\n\", calories_burned);\n  return 0;\n}"
+    },
+    {
+      "language": "C",
+      "source": "ChatGPT-4",
+      "true": "AI",
+      "prob_ai": 0.299,
+      "code_head": "#include <stdio.h>\n\nint main() {\n  int a, b;\n  \n  // Read two integers from standard input\n  scanf(\"%d %d\", &a, &b);\n  \n  // Calculate and print the sum, difference, and product\n  printf(\"%d\\n\", a + b); // Sum\n  printf(\"%d\\n\", a - b); // Di"
+    },
+    {
+      "language": "Python",
+      "source": "ChatGPT-3.5",
+      "true": "AI",
+      "prob_ai": 0.0,
+      "code_head": "import sys\ninput = sys.stdin.readline\n\n\nclass Combination:\n  def __init__(self, n_max, mod=10**9+7):\n    self.mod = mod\n    self.modinv = self.make_modinv_list(n_max)\n    self.fac, self.facinv = self.make_factorial_list(n_max)\n\n  def __call"
+    },
+    {
+      "language": "C",
+      "source": "ChatGPT-4",
+      "true": "AI",
+      "prob_ai": 0.379,
+      "code_head": "#include <stdio.h>\n\nint main() {\n  int n;\n  \n  // Read an integer from standard input\n  scanf(\"%d\", &n);\n  \n  // Print the square of all non-negative integers less than n\n  for (int i = 0; i < n; i++) {\n    printf(\"%d\\n\", i * i);\n  }\n  \n  r"
+    },
+    {
+      "language": "Python",
+      "source": "CodeNet",
+      "true": "Human",
+      "prob_ai": 0.71,
+      "code_head": "# https://github.com/cheran-senthil/PyRival/blob/master/pyrival/data_structures/SegmentTree.py\nclass SegmentTree:\n  def __init__(self, data, default=0, func=max):\n    \"\"\"initialize the segment tree with data\"\"\"\n    self._default = default\n "
+    },
+    {
+      "language": "C",
+      "source": "ChatGPT-3.5",
+      "true": "AI",
+      "prob_ai": 0.056,
+      "code_head": "// Continuing from previous C code...\n\nvoid sortProjects(Project* projects, int projectCount) {\n  int choice;\n  printf(\"Sort by:\\n1. Total Cost\\n2. Tax Rate\\nChoose an option: \");\n  scanf(\"%d\", &choice);\n  \n  for (int i = 0; i < projectCoun"
+    },
+    {
+      "language": "C++",
+      "source": "CodeNet",
+      "true": "Human",
+      "prob_ai": 0.923,
+      "code_head": "template <class T>\n  inline T read()\n  {\n    T n=0\n    bool sign=0\n    char p=gc()\n    if(p=='-')\n      sign=1\n    while((p<'0'||p>'9')&&p!=EOF&&p!='-')\n      p=gc()\n    if(p=='-')\n      sign=1,p=gc()\n    while(p>='0'&&p<='9') {\n      n = ("
+    },
+    {
+      "language": "Python",
+      "source": "ChatGPT-3.5",
+      "true": "AI",
+      "prob_ai": 0.035,
+      "code_head": "#define TRIGGER_PIN 9\n#define ECHO_PIN 10\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(TRIGGER_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n}\n\nvoid loop() {\n  digitalWrite(TRIGGER_PIN, LOW);\n  delayMicroseconds(2);\n  \n  digitalWrite(TRIGGER"
+    },
+    {
+      "language": "Python",
+      "source": "ChatGPT-4",
+      "true": "AI",
+      "prob_ai": 0.413,
+      "code_head": "def health_survey():\n  print(\"Health Survey\")\n  smoking = input(\"Do you smoke? (yes/no): \").lower() == 'yes'\n  alcohol = input(\"Do you consume alcohol? (yes/no): \").lower() == 'yes'\n  exercise = input(\"Do you exercise regularly? (yes/no): \""
+    },
+    {
+      "language": "Python",
+      "source": "ChatGPT-4",
+      "true": "AI",
+      "prob_ai": 0.075,
+      "code_head": "prix = input(\"Nouvelle prix (laisser vide pour ne pas changer): \")\ndispo = input(\"Nouvelle disponibilit\u00e9 (1 pour oui, 0 pour non, laisser vide pour ne pas changer): \")\nmettre_a_jour_bien(id, int(prix) if prix else None, bool(int(dispo)) if "
+    },
+    {
+      "language": "Java",
+      "source": "CodeNet",
+      "true": "Human",
+      "prob_ai": 0.858,
+      "code_head": "public class AtCoderBeginner111 {\n public static void main(String[] args) {\n  System.out.println(args[0].replace(\"1\", \"A\").replace(\"9\", \"1\").replace(\"A\", \"9\"));\n }\n}"
+    },
+    {
+      "language": "C",
+      "source": "CodeNet",
+      "true": "Human",
+      "prob_ai": 0.57,
+      "code_head": "#include<string.h>\n#include<stdio.h>\nint main()\n{\n  char s[15],a[15];\n  gets(s);\n  int len =strlen(s);\n  int l=0;\n  for(int i=0;i<len ;i++)\n  {\n    if(s[i]=='0'||s[i]=='1')\n    a[l++]=s[i];\n    if(s[i]=='B'&&l>=1)\n      l--;\n  }\n  for(int i"
+    },
+    {
+      "language": "C",
+      "source": "CodeNet",
+      "true": "Human",
+      "prob_ai": 0.663,
+      "code_head": "#include<stdio.h>\n\nint main() {\n\tchar s[4];\n\tfor (int i = 0; i < 4; i++) {\n\t\tscanf(\"%c\", &s[i]);\n\t}\n\n\tif (s[0] = 'B') {\n\t\tif (s[1] = 'B') {\n\t\t\tif (s[2] = 'B') {\n\t\t\t\tif (s[3] = 'B') {\n\t\t\t\t\tprintf(\"\");\n\n\t\t\t\t}\n\n\t\t\t\telse {\n\t\t\t\t\tprintf(\"%c\", s[3"
+    }
+  ],
+  "domain_guard": {
+    "threshold": 0.715,
+    "percentile": 5.0,
+    "in_domain_flagged_out": 0.05
+  },
+  "final_model": {
+    "path": "models/detector.joblib",
+    "trained_on": 10000
+  }
+}

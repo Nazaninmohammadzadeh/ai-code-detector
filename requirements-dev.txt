@@ -1,0 +1,5 @@
+-r requirements.txt
+# Training, figures and tests
+matplotlib==3.11.2
+openpyxl==3.1.5
+pytest==9.1.1

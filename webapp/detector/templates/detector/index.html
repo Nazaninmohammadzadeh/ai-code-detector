@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Code Detector · Human vs. AI-generated code</title>
+  <style>
+    :root {
+      --bg: #f5f6f8; --surface: #ffffff; --border: #e3e5ea;
+      --text: #191919; --text-2: #5f6368; --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      --human: #257de0; --ai: #f47230; --human-soft: #e8f1fc; --ai-soft: #fdeee6;
+      --warn: #8a5a00; --warn-bg: #fff6e0; --warn-border: #f2c94c;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+           font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    header { padding: 28px 24px 8px; max-width: 1180px; margin: 0 auto; }
+    header h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+    header p { margin: 4px 0 0; color: var(--text-2); max-width: 760px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 16px 24px 40px;
+           display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .card h2 { margin: 0 0 12px; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); }
+    textarea { width: 100%; min-height: 380px; resize: vertical; padding: 14px; border: 1px solid var(--border);
+               border-radius: 8px; font: 13px/1.55 var(--mono); color: var(--text); background: #fbfbfc; tab-size: 4; }
+    textarea:focus { outline: 2px solid var(--human); outline-offset: 1px; }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .examples span { color: var(--text-2); font-size: 13px; margin-right: 4px; }
+    .chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 5px 12px;
+            font-size: 13px; cursor: pointer; color: var(--text); }
+    .chip:hover { border-color: var(--text-2); }
+    .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 12px; }
+    .hint { color: var(--text-2); font-size: 13px; }
+    button.primary { background: var(--text); color: #fff; border: 0; border-radius: 8px; padding: 10px 22px;
+                     font-size: 15px; font-weight: 600; cursor: pointer; }
+    button.primary:hover { background: #333; }
+    .error { background: #fdecec; color: #8a1c1c; border: 1px solid #f3b9b9; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+    .verdict { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+    .verdict .label { font-size: 28px; font-weight: 700; }
+    .verdict .label.ai { color: #c4501a; }
+    .verdict .label.human { color: #1c63b5; }
+    .verdict .label.muted { color: var(--text-2); }
+    .bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px; margin: 10px 0 6px; background: var(--surface); }
+    .bar .h { background: var(--human); }
+    .bar .a { background: var(--ai); }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-2); }
+    .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+    .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn); border-radius: 8px;
+            padding: 12px 14px; margin: 14px 0 4px; font-size: 14px; }
+    .warn strong { display: block; margin-bottom: 2px; }
+    table.tokens { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 14px; }
+    table.tokens td { padding: 7px 4px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table.tokens code { font-family: var(--mono); font-size: 13px; background: #f1f2f4; padding: 1px 6px; border-radius: 4px; }
+    table.tokens .state { color: var(--text-2); font-size: 12px; }
+    table.tokens .track { width: 38%; }
+    .tbar { height: 8px; border-radius: 4px; }
+    .towards { font-size: 12px; color: var(--text-2); white-space: nowrap; text-align: right; }
+    .empty { color: var(--text-2); }
+    .facts { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+    .facts li { padding: 6px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 12px; }
+    .facts li:last-child { border-bottom: 0; }
+    .facts b { font-weight: 600; }
+    .side { display: grid; gap: 20px; align-content: start; }
+    footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 32px; color: var(--text-2); font-size: 13px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>AI Code Detector</h1>
+  <p>Estimates whether a code snippet was written by a person or generated by ChatGPT, using TF-IDF token
+     features and XGBoost trained on 10,000 C, C++, Java and Python samples. Every verdict comes with the tokens
+     that drove it and a check on whether the snippet resembles the training data.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Code</h2>
+    {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+    <div class="examples">
+      <span>Try a held-out sample:</span>
+      {% for ex in examples %}
+        <button type="button" class="chip" data-example="{{ forloop.counter0 }}">{{ ex.label }}</button>
+      {% endfor %}
+    </div>
+    <form method="post" action="{% url 'index' %}">
+      {% csrf_token %}
+      <label for="code" class="hint" style="display:block;margin-bottom:6px">Paste C, C++, Java or Python code</label>
+      <textarea id="code" name="code" spellcheck="false" wrap="off" required placeholder="int main() { ... }">{{ code }}</textarea>
+      <div class="actions">
+        <span class="hint">Up to 20,000 characters. Nothing is stored.</span>
+        <button class="primary" type="submit">Analyze</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="side">
+    <section class="card" aria-live="polite">
+      <h2>Result</h2>
+      {% if result %}
+        <div class="verdict">
+          {% if result.in_domain %}
+            <span class="label {% if result.label == 'AI' %}ai{% else %}human{% endif %}">
+              {% if result.label == 'AI' %}Likely AI-generated{% else %}Likely human-written{% endif %}
+            </span>
+          {% else %}
+            <span class="label muted">No reliable verdict</span>
+          {% endif %}
+        </div>
+        <div class="bar" role="img" aria-label="Human {{ result.percent_human }} percent, AI {{ result.percent_ai }} percent">
+          {% if result.percent_human > 0 %}<div class="h" style="width: {{ result.percent_human }}%"></div>{% endif %}
+          {% if result.percent_ai > 0 %}<div class="a" style="width: {{ result.percent_ai }}%"></div>{% endif %}
+        </div>
+        <div class="bar-legend">
+          <span><span class="swatch" style="background:var(--human)"></span>Human {{ result.percent_human }}%</span>
+          <span><span class="swatch" style="background:var(--ai)"></span>AI {{ result.percent_ai }}%</span>
+        </div>
+        {% if not result.in_domain %}
+          <div class="warn" role="note">
+            <strong>⚠ Outside the training domain</strong>
+            This snippet does not resemble the code the model was trained on (similarity {{ result.domain_similarity }},
+            threshold {{ result.domain_threshold }}). On code like this the model is usually wrong, for example it flags
+            most human-written library code as AI, so the score above should not be trusted.
+          </div>
+        {% endif %}
+      {% else %}
+        <p class="empty">Paste a snippet or pick a sample, then press Analyze.</p>
+      {% endif %}
+    </section>
+
+    {% if result %}
+    <section class="card">
+      <h2>Why: tokens that moved the score</h2>
+      {% if result.tokens %}
+      <table class="tokens">
+        {% for t in result.tokens %}
+        <tr>
+          <td><code>{{ t.token }}</code> <span class="state">{% if t.present %}in code{% else %}absent{% endif %}</span></td>
+          <td class="track">
+            <div class="tbar" style="width: {{ t.width }}%;
+                 background: {% if t.towards == 'AI' %}var(--ai){% else %}var(--human){% endif %}"></div>
+          </td>
+          <td class="towards">→ {{ t.towards }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+      <p class="hint" style="margin:10px 0 0">Per-token contributions from XGBoost (TreeSHAP), largest first.
+        “Absent” means the missing token itself shifted the score.</p>
+      {% else %}
+        <p class="empty">No known tokens in this snippet.</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <h2>About the model</h2>
+      <ul class="facts">
+        <li><span>Training data</span><b>{{ info.trained_on|floatformat:"0g" }} snippets (CodeNet vs. ChatGPT-3.5/4)</b></li>
+        <li><span>Held-out accuracy</span><b>{{ info.accuracy_pct }}% · ROC-AUC {{ info.held_out_roc_auc }}</b></li>
+        <li><span>Works best on</span><b>short, self-contained programs</b></li>
+        <li><span>API</span><b><code>POST /api/predict {"code": "..."}</code></b></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Research demo, not a plagiarism tool: a single score is not evidence about any individual’s work.
+</footer>
+
+{{ examples|json_script:"examples-data" }}
+<script>
+  const examples = JSON.parse(document.getElementById("examples-data").textContent);
+  document.querySelectorAll("[data-example]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ta = document.getElementById("code");
+      ta.value = examples[Number(btn.dataset.example)].code;
+      ta.focus();
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Runtime (web app + model). Versions are pinned because the saved model is a pickle:
+# scikit-learn and xgboost must match the versions it was trained with.
+Django==6.1.3
+scikit-learn==1.9.1
+xgboost==3.4.1
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+joblib==1.6.0
+gunicorn==23.0.0

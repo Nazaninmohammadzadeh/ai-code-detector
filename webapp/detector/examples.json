@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Human-written Python",
+    "truth": "Human",
+    "source": "CodeNet",
+    "code": "S = str(input())\n\nif (S.count(\"N\") !=0 and S.count(\"S\") !=0) or (S.count(\"N\") ==0 and S.count(\"S\") ==0):\n    if (S.count(\"W\") !=0 and S.count(\"E\") !=0) or (S.count(\"W\") ==0 and S.count(\"E\") ==0):\n        print(\"Yes\")\n    else:\n        print(\"No\")\nelse:\n    print(\"No\")"
+  },
+  {
+    "label": "AI-generated Python",
+    "truth": "AI",
+    "source": "ChatGPT-4",
+    "code": "from datetime import datetime\n\ndef calculate_elapsed_time(start_date_str, end_date_str):\n  date_format = \"%Y-%m-%d %H:%M:%S\"\n  start_date = datetime.strptime(start_date_str, date_format)\n  end_date = datetime.strptime(end_date_str, date_format)\n  elapsed_time = end_date - start_date\n\n  days = elapsed_time.days\n  hours, remainder = divmod(elapsed_time.seconds, 3600)\n  minutes, seconds = divmod(remainder, 60)\n  \n  return days, hours, minutes, seconds\n\n# Example usage\nstart_date = \"2024-01-01 00:00:00\"\nend_date = \"2024-08-20 15:30:45\"\ndays, hours, minutes, seconds = calculate_elapsed_time(start_date, end_date)\nprint(f\"Elapsed time: {days} days, {hours} hours, {minutes} minutes, {seconds} seconds\")"
+  },
+  {
+    "label": "Human-written Java",
+    "truth": "Human",
+    "source": "CodeNet",
+    "code": "import Java.util.*;\nimport Java.io.*;\nclass Main {\n  public static void main(String[] args) throws IOException{\n    BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    String w = br.readLine();\n    int[] c = new int[26];\n\n    for (int i=0; i<w.length(); i++) {\n      c[w.charAt(i)-'a']++;\n    }\n    String ans = \"Yes\";\n    for (int i=0; i<26; i++) {\n      if(c[i]%2!=0){\n        ans = \"No\";\n        break;\n      }\n    }\n\n    System.out.println(ans);\n\n  }\n}"
+  },
+  {
+    "label": "AI-generated C++",
+    "truth": "AI",
+    "source": "ChatGPT-4",
+    "code": "#include <iostream>\n#include <cmath>\n\ndouble distance(const std::pair<double, double>& p1, const std::pair<double, double>& p2) {\n  return std::sqrt(std::pow(p1.first - p2.first, 2) + std::pow(p1.second - p2.second, 2));\n}\n\nint main() {\n  std::pair<double, double> p1 = {1, 2};\n  std::pair<double, double> p2 = {4, 6};\n  std::cout << \"Distance between points: \" << distance(p1, p2) << std::endl;\n  return 0;\n}"
+  }
+]

@@ -1,0 +1,208 @@
+{
+  "grouped_cv": {
+    "stratified_kfold": 0.9935,
+    "problem_grouped_kfold": 0.9919,
+    "n_problems": 6849,
+    "problems_with_both_labels": 3
+  },
+  "unseen_generator": {
+    "train_ChatGPT-4_test_ChatGPT-3.5": {
+      "recall_on_unseen_generator": 0.9879,
+      "false_positive_rate_on_human": 0.003,
+      "n_unseen": 1492
+    },
+    "train_ChatGPT-3.5_test_ChatGPT-4": {
+      "recall_on_unseen_generator": 0.9185,
+      "false_positive_rate_on_human": 0.001,
+      "n_unseen": 3508
+    }
+  },
+  "leave_one_language_out": {
+    "C": {
+      "accuracy": 0.84,
+      "n": 1737
+    },
+    "C++": {
+      "accuracy": 0.6057,
+      "n": 2640
+    },
+    "Java": {
+      "accuracy": 0.8312,
+      "n": 2945
+    },
+    "Python": {
+      "accuracy": 0.665,
+      "n": 2678
+    }
+  },
+  "top_tokens": [
+    {
+      "token": "scanf",
+      "mean_abs_shap": 1.1445000171661377,
+      "shap_when_present": -4.0363,
+      "doc_freq": 0.1208
+    },
+    {
+      "token": "main",
+      "mean_abs_shap": 1.0379999876022339,
+      "shap_when_present": -0.3364,
+      "doc_freq": 0.7354
+    },
+    {
+      "token": "cin",
+      "mean_abs_shap": 1.0273000001907349,
+      "shap_when_present": -3.7658,
+      "doc_freq": 0.1669
+    },
+    {
+      "token": "input",
+      "mean_abs_shap": 0.8623999953269958,
+      "shap_when_present": -2.5012,
+      "doc_freq": 0.1799
+    },
+    {
+      "token": "int",
+      "mean_abs_shap": 0.7408000230789185,
+      "shap_when_present": -0.2396,
+      "doc_freq": 0.7592
+    },
+    {
+      "token": "if",
+      "mean_abs_shap": 0.5834000110626221,
+      "shap_when_present": -0.3214,
+      "doc_freq": 0.6111
+    },
+    {
+      "token": "entrez",
+      "mean_abs_shap": 0.5486999750137329,
+      "shap_when_present": 4.7699,
+      "doc_freq": 0.0695
+    },
+    {
+      "token": "yes",
+      "mean_abs_shap": 0.5450999736785889,
+      "shap_when_present": -2.1652,
+      "doc_freq": 0.1475
+    },
+    {
+      "token": "in",
+      "mean_abs_shap": 0.5205000042915344,
+      "shap_when_present": -0.8549,
+      "doc_freq": 0.3889
+    },
+    {
+      "token": "enter",
+      "mean_abs_shap": 0.517799973487854,
+      "shap_when_present": 4.054,
+      "doc_freq": 0.0715
+    },
+    {
+      "token": "split",
+      "mean_abs_shap": 0.45890000462532043,
+      "shap_when_present": -1.9326,
+      "doc_freq": 0.1256
+    },
+    {
+      "token": "scanner",
+      "mean_abs_shap": 0.41760000586509705,
+      "shap_when_present": -1.4267,
+      "doc_freq": 0.174
+    },
+    {
+      "token": "public",
+      "mean_abs_shap": 0.39910000562667847,
+      "shap_when_present": -0.6445,
+      "doc_freq": 0.3175
+    },
+    {
+      "token": "def",
+      "mean_abs_shap": 0.3147999942302704,
+      "shap_when_present": 1.2219,
+      "doc_freq": 0.1501
+    },
+    {
+      "token": "the",
+      "mean_abs_shap": 0.2825999855995178,
+      "shap_when_present": 1.7609,
+      "doc_freq": 0.0867
+    },
+    {
+      "token": "ans",
+      "mean_abs_shap": 0.23399999737739563,
+      "shap_when_present": -1.5041,
+      "doc_freq": 0.0919
+    },
+    {
+      "token": "namespace",
+      "mean_abs_shap": 0.21050000190734863,
+      "shap_when_present": -0.8067,
+      "doc_freq": 0.1602
+    },
+    {
+      "token": "print",
+      "mean_abs_shap": 0.20550000667572021,
+      "shap_when_present": -0.2983,
+      "doc_freq": 0.3008
+    },
+    {
+      "token": "class",
+      "mean_abs_shap": 0.19380000233650208,
+      "shap_when_present": 0.2557,
+      "doc_freq": 0.3519
+    },
+    {
+      "token": "while",
+      "mean_abs_shap": 0.18860000371932983,
+      "shap_when_present": -0.4382,
+      "doc_freq": 0.2064
+    }
+  ],
+  "token_ablation": {
+    "0": 0.993,
+    "10": 0.983,
+    "25": 0.9725,
+    "50": 0.9705,
+    "100": 0.9455,
+    "200": 0.9315
+  },
+  "ood_human": {
+    "cpython_stdlib": {
+      "n": 300,
+      "flagged_as_ai": 0.9967,
+      "median_prob_ai": 0.9999,
+      "caught_by_domain_guard": 0.87
+    },
+    "pip_vendored_libraries": {
+      "n": 300,
+      "flagged_as_ai": 0.9967,
+      "median_prob_ai": 0.9997,
+      "caught_by_domain_guard": 0.9367
+    }
+  },
+  "artefacts": {
+    "tab indentation": {
+      "Human": 0.349,
+      "AI": 0.0
+    },
+    "`class Main` (Java)": {
+      "Human": 0.316,
+      "AI": 0.01
+    },
+    "`#include <bits/stdc++.h>`": {
+      "Human": 0.135,
+      "AI": 0.0
+    },
+    "`using namespace std`": {
+      "Human": 0.272,
+      "AI": 0.041
+    },
+    "user prompt text (`Enter ...`)": {
+      "Human": 0.001,
+      "AI": 0.141
+    },
+    "non-ASCII characters": {
+      "Human": 0.045,
+      "AI": 0.219
+    }
+  }
+}
