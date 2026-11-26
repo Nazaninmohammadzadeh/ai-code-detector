@@ -10,8 +10,9 @@ Served by a Django web app and JSON API.**
 
 ![The web app explaining an AI-generated Python snippet](docs/demo-ai.png)
 
-This repository turns the best model from my study on human vs. AI-generated code into a usable tool, then stress-tests
-it. The model is accurate on the kind of code it was trained on. On other kinds of code it fails badly, so the app
+This repository turns the best model from my published study
+([*Distinguishing Human-Written and AI-Generated Source Code: A Comparative Study on Text Representations and Machine
+Learning Models*](#citation)) into a usable tool, then stress-tests it. The model is accurate on the kind of code it was trained on. On other kinds of code it fails badly, so the app
 detects those inputs and withholds its verdict.
 
 ## Results at a glance
@@ -121,8 +122,9 @@ Every number in this README comes from `reports/metrics.json` and `reports/robus
 
 ## Method
 
-- **Data**: [`data/HumanVsAI_CodeDataset.csv`](data/README.md). 5,000 human solutions from IBM Project CodeNet and
-  5,000 ChatGPT-3.5/4 programs in C, C++, Java and Python. Read the data sheet for its known quirks.
+- **Data**: [HumanVSAI_CodeDataset](https://doi.org/10.17632/kjh95n54f8.1) by Boukili, Elgarouani and Riffi
+  (Mendeley Data, CC BY 4.0), copied to [`data/`](data/README.md). It holds 5,000 human solutions from IBM Project
+  CodeNet and 5,000 ChatGPT-3.5/4 programs in C, C++, Java and Python. Read the data sheet for its known quirks.
 - **Features**: TF-IDF over word tokens, 1,000-term vocabulary, lower-cased.
 - **Model**: XGBoost, default hyper-parameters (100 trees), inside one scikit-learn `Pipeline`, so the vocabulary is
   re-fitted in every CV fold.
@@ -175,8 +177,15 @@ tests/              tests for the ML package
 
 ## Citation
 
-<!-- TODO: add the paper reference (authors, title, venue, year, DOI/link) -->
+The study behind this repository:
+
+> *Distinguishing Human-Written and AI-Generated Source Code: A Comparative Study on Text Representations and Machine
+> Learning Models.* International Journal of Management Information Systems and Computer Science
+> ([journal page](https://dergipark.org.tr/tr/pub/uybisbbd)).
+
+Dataset: G. Boukili, S. Elgarouani, J. Riffi. *HumanVSAI_CodeDataset*, Mendeley Data, V1, 2025.
+[doi:10.17632/kjh95n54f8.1](https://doi.org/10.17632/kjh95n54f8.1)
 
 ## License
 
-Code: MIT. Data: see [data/README.md](data/README.md).
+Code: MIT. Data: CC BY 4.0 by the dataset authors, see [data/README.md](data/README.md).
